@@ -33,7 +33,12 @@ function r_bounds(xs::Vector{SVector{2,Float64}})
 end
 
 # build table over [krmin, krmax]
-function make_hankel_table(krmin::Float64, krmax::Float64; m::Int=10_000_000)
+function make_hankel_table(krmin::Float64, krmax::Float64; m::Union{Nothing,Int}=nothing)
+    # Limit phase spacing on wide scans while respecting explicit table sizes.
+    if isnothing(m)
+        m = max(100_000, ceil(Int, (krmax - krmin) / 0.004) + 1)
+    end
+    @assert m >= 2
     @assert krmax > krmin > 0 "kr bounds must be positive and ordered"
     dkr  = (krmax - krmin) / (m - 1)
     vals = Vector{ComplexF64}(undef, m)
@@ -47,7 +52,7 @@ end
 
 # single k method
 function tabulate_hankel(xs::Vector{SVector{2,Float64}}, k::Float64;
-                         m::Int=10_000_000, margin::Float64=1.05)
+                         m::Union{Nothing,Int}=nothing, margin::Float64=1.05)
     rmin, rmax = r_bounds(xs)
     krmin = max(1e-12, k*rmin/margin)
     krmax = max(krmin*10, k*rmax*margin)
@@ -56,7 +61,7 @@ end
 
 # k range method
 function tabulate_hankel(xs::Vector{SVector{2,Float64}}, kmin::Float64, kmax::Float64;
-                         m::Int=10_000_000, margin::Float64=1.05)
+                         m::Union{Nothing,Int}=nothing, margin::Float64=1.05)
     @assert kmax ≥ kmin > 0 "k-range must be positive and ordered"
     rmin, rmax = r_bounds(xs)
     krmin = max(1e-12, kmin*rmin/margin)
@@ -67,8 +72,17 @@ end
 # fast linear interpolation (clamped)
 @inline function hankel_eval(tab::HankelTable, kr::Float64)
     t  = (kr - tab.krmin)*tab.invdkr
-    n1 = length(tab.vals) - 1
-    i  = ifelse(t ≤ 0, 1, ifelse(t ≥ n1, n1, Int(floor(t)) + 1))
-    a  = t - (i - 1)
-    @inbounds ((1-a)*tab.vals[i] + a*tab.vals[i+1])
+    # Use the exact function near the singularity and outside the cubic stencil.
+    if t < 1 || t >= length(tab.vals)-2 || kr * tab.invdkr < 512
+        return besselh(1, 1, kr)
+    end
+    i = floor(Int, t) + 1
+    a = t - (i - 1)
+    # Four-point Lagrange interpolation at offsets -1, 0, 1, 2.
+    @inbounds return (
+        -a*(a-1)*(a-2)*tab.vals[i-1] +
+        3*(a+1)*(a-1)*(a-2)*tab.vals[i] -
+        3*(a+1)*a*(a-2)*tab.vals[i+1] +
+        (a+1)*a*(a-1)*tab.vals[i+2]
+    ) / 6
 end

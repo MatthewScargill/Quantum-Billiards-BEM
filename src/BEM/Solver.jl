@@ -13,7 +13,7 @@ using .QuantumBilliards
     return phi, A
 end
 
-@inline function u_interior(x::Vector{Float64}, phi::Vector{ComplexF64}, xs::AbstractVector{SVector{2,Float64}},
+@inline function u_interior(x::AbstractVector{Float64}, phi::Vector{ComplexF64}, xs::AbstractVector{SVector{2,Float64}},
     ns::AbstractVector{SVector{2,Float64}}, w::Vector{Float64}, k::Float64, tab::HankelTable)
     N = length(xs)
 
