@@ -23,8 +23,23 @@ function is_inside(x::AbstractVector{Float64}, xs::AbstractVector{SVector{2,Floa
 end
 
 
+# Near-boundary quadrature spikes can dominate automatic colour limits.
+function amplitude_limits(values, percentile)
+    0 < percentile <= 1 || throw(ArgumentError("percentile must be in (0, 1]"))
+    amplitudes = filter(isfinite, vec(values))
+    isempty(amplitudes) && return (0.0, 1.0)
+    upper = quantile!(amplitudes, percentile)
+    upper > 0 || (upper = maximum(amplitudes))
+    return (0.0, upper > 0 ? upper : 1.0)
+end
+
+"""
+Plot |u| with the colour scale capped at the 99th percentile of finite
+interior amplitudes. Use percentile=1.0 for the full range. Only the colour
+limits change, so the colour bar retains the original amplitude units.
+"""
 function plot_billiard(xs::AbstractVector{SVector{2,Float64}}, ns::AbstractVector{SVector{2,Float64}},
-    w::Vector{Float64}, k::Float64; tab=tabulate_hankel(xs, k))
+    w::Vector{Float64}, k::Float64; tab=tabulate_hankel(xs, k), percentile=0.99)
 
     # setup
     num_pts = 200
@@ -60,6 +75,7 @@ function plot_billiard(xs::AbstractVector{SVector{2,Float64}}, ns::AbstractVecto
 
     # draw heatmap
     heatmap(xgrid, ygrid, u_vals,
+        clims = amplitude_limits(u_vals, percentile),
         xlabel = "x",
         ylabel = "y",
         colorbar_title = "|u(x)|",

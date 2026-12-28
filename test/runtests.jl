@@ -18,3 +18,12 @@ const Q = QuantumBilliards
     @test length(modes) == 30
     @test modes == scan(:krylov)
 end
+
+@testset "Billiard colour limits" begin
+    field = [NaN 1.0; 2.0 100.0]
+    @test Q.amplitude_limits(field, 0.5) == (0.0, 2.0)
+    @test Q.amplitude_limits(field, 1.0) == (0.0, 100.0)
+    @test Q.amplitude_limits(zeros(2, 2), 0.99) == (0.0, 1.0)
+    @test isnan(field[1]) && field[end] == 100.0
+    @test_throws ArgumentError Q.amplitude_limits(field, 0.0)
+end
