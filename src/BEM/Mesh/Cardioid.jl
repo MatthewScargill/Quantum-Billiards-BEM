@@ -1,5 +1,3 @@
-using StaticArrays
-
 # Boundary parameterization for the cardioid 
 @inline function cardioid_boundary(θ)
     r = 1 + cos(θ)

@@ -17,7 +17,7 @@ function boundary_geometry(xs, ns, w)
 end
 
 function fill_scan_matrix!(A, k, H, distances, factors)
-    @threads for j in axes(A, 2)
+    for j in axes(A, 2)
         @inbounds for i in axes(A, 1)
             r = distances[i,j]
             A[i,j] = if i == j

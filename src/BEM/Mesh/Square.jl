@@ -1,5 +1,3 @@
-using StaticArrays
-
 # Boundary parameterization for the unit square.
 Lx = 1.0
 Ly = 1.0

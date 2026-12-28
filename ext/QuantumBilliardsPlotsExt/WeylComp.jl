@@ -1,9 +1,7 @@
-# graph comparing unfolded spectrum to weyl estimation 
-using Plots
-using .QuantumBilliards
+# graph comparing unfolded spectrum to weyl estimation
 
 function plot_weylcomp(spectrum::AbstractVector{<:Real}, geom_data::Tuple{<:Real,<:Real})
-    
+
     num_points::Int=1000
 
     @assert !isempty(spectrum) "Spectrum must not be empty."

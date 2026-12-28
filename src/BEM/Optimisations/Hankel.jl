@@ -1,5 +1,3 @@
-using StaticArrays, LinearAlgebra, SpecialFunctions, Base.Threads
-
 # storing precomputed Hankel function values for range of k*r_max
 # keep an invdkr to map input krs to corresponding hankel values
 struct HankelTable

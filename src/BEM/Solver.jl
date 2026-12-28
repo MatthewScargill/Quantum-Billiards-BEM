@@ -1,13 +1,10 @@
-using LinearAlgebra
-using .QuantumBilliards
-
 @inline function compute_phi(k::Float64, xs::AbstractVector{SVector{2,Float64}}, ns::AbstractVector{SVector{2,Float64}},
     w::Vector{Float64}, tab::HankelTable; interior::Bool=true)
 
     N = length(xs)
     @assert length(ns) == N == length(w) "xs, ns, w must have same length"
     A = Matrix{ComplexF64}(undef, N, N) # preallocated matrix to fill
-    A = QuantumBilliards.build_BEM_matrix(k, xs, ns, w, tab, A; interior=interior)
+    A = build_BEM_matrix(k, xs, ns, w, tab, A; interior=interior)
     S = svd(A) # single solve so no need for it to be krylov
     phi = S.V[:, end]
     return phi, A

@@ -1,5 +1,3 @@
-using StaticArrays
-
 # Boundary parameterization for the rectangle (with rrLx = 1 and rLy = sqrt(2)).
 rLx = 1.0
 rLy = sqrt(2)

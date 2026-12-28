@@ -1,5 +1,3 @@
-using StaticArrays
-
 # Boundary parameterization for the Bunimovitch Stadium (with L = 1 and R = 1).
 stadium_perimeter(R::Float64, L::Float64) = 2L + 2π*R
 

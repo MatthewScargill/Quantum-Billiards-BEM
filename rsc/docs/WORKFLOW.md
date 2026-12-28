@@ -1,9 +1,9 @@
 # Example Workflow
 
-Firstly, we must initialise our billiards boundary data using a _info function. This module comes preloaded with cardioid_info, circle_info, rectangle_info, square_info, and stadium_info. 
+Firstly, we must initialise our billiards boundary data using a _info function. This module comes preloaded with cardioid_info, circle_info, rect_info, square_info, and stadium_info.
 
 ```julia
-using QuantumBilliards
+using QuantumBilliards, Plots
 
 N = 700 # initialise the number of nodes along the billiard boundary 
 

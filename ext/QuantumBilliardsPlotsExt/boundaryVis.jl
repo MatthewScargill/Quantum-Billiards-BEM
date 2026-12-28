@@ -1,5 +1,3 @@
-using Plots
-
 function plot_boundary(xs::AbstractVector{SVector{2,Float64}}, ns::AbstractVector{SVector{2,Float64}},
     w::AbstractVector{Float64}; normal_scale=0.12, step=1)
 

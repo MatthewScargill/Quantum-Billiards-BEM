@@ -1,5 +1,3 @@
-using StaticArrays
-
 # Boundary parameterization for the unit circle 
 @inline function circle_boundary(θ)
     r = 1 

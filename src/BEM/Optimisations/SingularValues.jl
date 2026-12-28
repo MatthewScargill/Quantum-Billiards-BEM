@@ -1,5 +1,3 @@
-using KrylovKit
-
 # Krylov iteration based min svg approximator (25-50% speed gain)
 function min_singular(A; v0=nothing, tol=1e-12, krylovdim=100, maxiter=5000)
     if v0 === nothing # initial iteration

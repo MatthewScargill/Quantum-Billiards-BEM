@@ -1,0 +1,10 @@
+[deps]
+QuantumBilliards = "480b9cb9-aa53-4b58-b993-11fcb8c8e6a2"
+Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
+
+[sources]
+QuantumBilliards = {path = ".."}
+
+[compat]
+Plots = "1"
+julia = "1.12"

@@ -1,6 +1,3 @@
-using LinearAlgebra
-using Plots
-
 function is_inside(x::AbstractVector{Float64}, xs::AbstractVector{SVector{2,Float64}})::Bool
     n = length(xs)
     inside = false
@@ -23,16 +20,6 @@ function is_inside(x::AbstractVector{Float64}, xs::AbstractVector{SVector{2,Floa
 end
 
 
-# Near-boundary quadrature spikes can dominate automatic colour limits.
-function amplitude_limits(values, percentile)
-    0 < percentile <= 1 || throw(ArgumentError("percentile must be in (0, 1]"))
-    amplitudes = filter(isfinite, vec(values))
-    isempty(amplitudes) && return (0.0, 1.0)
-    upper = quantile!(amplitudes, percentile)
-    upper > 0 || (upper = maximum(amplitudes))
-    return (0.0, upper > 0 ? upper : 1.0)
-end
-
 """
 Plot |u| with the colour scale capped at the 99th percentile of finite
 interior amplitudes. Use percentile=1.0 for the full range. Only the colour
@@ -49,7 +36,7 @@ function plot_billiard(xs::AbstractVector{SVector{2,Float64}}, ns::AbstractVecto
     X = reduce(hcat, xs)'                 # (N, 2)
     xmin, xmax = minimum(X[:,1]), maximum(X[:,1])
     ymin, ymax = minimum(X[:,2]), maximum(X[:,2])
-    
+
     xlo, xhi = xmin - padding, xmax + padding
     ylo, yhi = ymin - padding, ymax + padding
 
@@ -81,5 +68,4 @@ function plot_billiard(xs::AbstractVector{SVector{2,Float64}}, ns::AbstractVecto
         colorbar_title = "|u(x)|",
         aspect_ratio = 1)
 
-end 
- 
+end

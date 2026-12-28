@@ -4,8 +4,7 @@ using LinearAlgebra
 using SpecialFunctions   # for Hankel functions 
 using StaticArrays
 using Base.Threads
-using Plots
-using StatsBase
+using StatsBase: quantile!
 using KrylovKit
 
 # smallest distance before jump term triggered
@@ -32,15 +31,24 @@ include("BEM/Solver.jl")
 include("Spectral/Weyl.jl")
 include("Spectral/WignerDyson.jl")
 
-# Visualisation functions
-include("Visualisation/BoundaryVis.jl")
-include("Visualisation/BilliardVis.jl")
-include("Visualisation/SpacingVis.jl")
-include("Visualisation/WeylComp.jl")
+# Near-boundary quadrature spikes can dominate automatic colour limits.
+function amplitude_limits(values, percentile)
+    0 < percentile <= 1 || throw(ArgumentError("percentile must be in (0, 1]"))
+    amplitudes = filter(isfinite, vec(values))
+    isempty(amplitudes) && return (0.0, 1.0)
+    upper = quantile!(amplitudes, percentile)
+    upper > 0 || (upper = maximum(amplitudes))
+    return (0.0, upper > 0 ? upper : 1.0)
+end
 
+# Plots supplies the methods through the optional package extension.
+function plot_boundary end
+function plot_billiard end
+function plot_weylcomp end
+function plot_unfolded_spacings end
 
 export TOL
-export BoundaryData, cardioid_info, circle_info, rect_info, square_info, stadium_info
+export cardioid_info, circle_info, rect_info, square_info, stadium_info
 export kernel_bem, build_BEM_matrix, resonant_modes, min_singular, tabulate_hankel, HankelTable
 export weyl_convert, weyl_unfold, weyl_count
 export plot_boundary, plot_billiard, plot_weylcomp, plot_unfolded_spacings
