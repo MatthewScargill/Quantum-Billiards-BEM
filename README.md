@@ -39,6 +39,11 @@ is the 2D free-space Green’s function. This equation is approximated to a matr
 
 ## Getting started
 
+Load the package with `using QuantumBilliards`. Running or including
+`src/QuantumBilliards.jl` directly defines a second module in `Main`.
+If Julia reports an existing global called `QuantumBilliards`, restart the
+Julia REPL and run your example directly.
+
 Install [Julia](https://julialang.org/downloads/) 1.12 or later in the 1.x series.
 Start Julia with `julia --threads=auto` in your own project environment.
 
